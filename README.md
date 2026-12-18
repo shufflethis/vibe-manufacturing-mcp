@@ -1,5 +1,7 @@
 # Vibe Manufacturing MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-shufflethis-vibe-manufacturing-mcp-ad5d3fbd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-shufflethis-vibe-manufacturing-mcp-ad5d3fbd)
+
 A hosted, remote [MCP](https://modelcontextprotocol.io) server for finding manufacturers and getting a part made. It gives an AI agent the same loop a person follows on [vibe-manufacturing.com](https://vibe-manufacturing.com): match a part spec to contract manufacturers, estimate the landed cost, and send a quote request.
 
 - **Endpoint:** `https://vibe-manufacturing.com/api/mcp` (Streamable HTTP, no sign-up, no API key)
