@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a problem with the MCP server, a tool schema, a client config, or manufacturer.json
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: client
+    attributes:
+      label: MCP Client
+      options:
+        - Claude Code
+        - Cursor
+        - OpenAI Codex CLI
+        - Claude Desktop
+        - ChatGPT
+        - Gemini CLI
+        - Windsurf / VS Code
+        - Custom / curl / SDK
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or endpoint
+      placeholder: e.g. plan_prototype, check_design, match_manufacturers, /api/mcp
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps & response
+      description: Paste sanitized input/output (redact any personal emails or pt_/rt_/st_ tokens).
+    validations:
+      required: true

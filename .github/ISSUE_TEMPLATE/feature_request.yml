@@ -1,0 +1,23 @@
+name: Feature or Client Request
+description: Request a new MCP tool, DFM rule, CAD recipe, or client integration
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - MCP Tool / Schema
+        - DFM Design Rules
+        - Open Hardware / CAD Recipe
+        - manufacturer.json Standard
+        - Client Integration
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like to build or automate?
+      description: Describe the hardware workflow, process, or agent client you are using.
+    validations:
+      required: true

@@ -1,20 +1,85 @@
-# Vibe Manufacturing MCP
+<div align="center">
 
-Hosted, remote [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server, agent skill, and open `manufacturer.json` v1 specification from **[vibe-manufacturing.com](https://vibe-manufacturing.com)**.
+<a href="https://vibe-manufacturing.com/agents">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.jpg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.jpg" />
+    <img src="./assets/hero-dark.jpg" alt="Vibe Manufacturing — Open MCP Server for 144,000+ Contract Factories at 0% Commission" width="100%" />
+  </picture>
+</a>
 
-Connect Claude Code, Cursor, Codex, Gemini CLI, Claude Desktop or ChatGPT directly to **144,000+ indexed contract manufacturers across 54 countries** with **28 live MCP tools** and **0% order commission**.
+<br />
 
-- **MCP Endpoint:** `https://vibe-manufacturing.com/api/mcp` (Streamable HTTP, `2025-06-18`, no sign-up or API key for planning & search)
-- **Registry ID:** `com.vibe-manufacturing/manufacturer-finder` ([Official MCP Registry](https://registry.modelcontextprotocol.io))
-- **Agent Docs:** https://vibe-manufacturing.com/agents
-- **Open Hardware + AI Agents Guide (2027):** https://vibe-manufacturing.com/guides/open-hardware-manufacturing-with-ai-agents
-- **Server Card:** https://vibe-manufacturing.com/.well-known/mcp.json
-- **Open Data (ODbL 1.0):** https://vibe-manufacturing.com/data
-- **Community (EN / 中文):** [Discord](https://discord.gg/WMYfCjunVb) · [X (@viManufacturing)](https://x.com/viManufacturing) · [LinkedIn](https://www.linkedin.com/company/145611169/)
+<h3>From hardware prompt or code-first CAD to direct factory quotes — at 0% commission.</h3>
+
+<p>
+  Hosted Streamable HTTP <a href="https://modelcontextprotocol.io">MCP server</a> (28 live tools, no API key), portable <code>SKILL.md</code>, and the open <code>manufacturer.json</code> v1 standard from <a href="https://vibe-manufacturing.com"><b>vibe-manufacturing.com</b></a>.
+</p>
+
+<p>
+  <a href="https://github.com/shufflethis/vibe-manufacturing-mcp/actions/workflows/mcp-smoke-test.yml"><img src="https://github.com/shufflethis/vibe-manufacturing-mcp/actions/workflows/mcp-smoke-test.yml/badge.svg" alt="MCP Live Status" /></a>
+  <a href="https://vibe-manufacturing.com/agents"><img src="https://img.shields.io/badge/MCP-2025--06--18_Streamable_HTTP-22c55e?style=flat-square" alt="MCP 2025-06-18 Streamable HTTP" /></a>
+  <a href="#all-28-live-mcp-tools"><img src="https://img.shields.io/badge/Live_Tools-28-0ea5e9?style=flat-square" alt="28 Live MCP Tools" /></a>
+  <a href="https://vibe-manufacturing.com/suppliers"><img src="https://img.shields.io/badge/Factories-144%2C000%2B_%C2%B7_54_Countries-1f2937?style=flat-square" alt="144,000+ Factories across 54 Countries" /></a>
+  <a href="https://vibe-manufacturing.com/pricing"><img src="https://img.shields.io/badge/Order_Commission-0%25-16a34a?style=flat-square" alt="0% Order Commission" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="MIT License" /></a>
+  <a href="https://discord.gg/WMYfCjunVb"><img src="https://img.shields.io/badge/Discord-EN_%2F_%E4%B8%AD%E6%96%87-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord Community" /></a>
+</p>
+
+<p>
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#live-agent-workflow">Live Demo</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#all-28-live-mcp-tools">28 MCP Tools</a> &nbsp;·&nbsp;
+  <a href="#open-hardware-right-to-repair--code-first-cad">Open Hardware</a> &nbsp;·&nbsp;
+  <a href="#open-standard-manufacturerjson-v1">manufacturer.json</a> &nbsp;·&nbsp;
+  <a href="https://vibe-manufacturing.com/guides/open-hardware-manufacturing-with-ai-agents">2027 Guide</a>
+</p>
+
+<br />
+
+<a href="https://cursor.com/en/install-mcp?name=vibe-manufacturing&config=eyJ1cmwiOiJodHRwczovL3ZpYmUtbWFudWZhY3R1cmluZy5jb20vYXBpL21jcCJ9">
+  <img src="https://img.shields.io/badge/Install_in_Cursor-One_Click-111827?style=for-the-badge&logo=cursor&logoColor=white" alt="Install in Cursor" />
+</a>
+&nbsp;
+<a href="https://insiders.vscode.dev/redirect/mcp/install?name=vibe-manufacturing&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fvibe-manufacturing.com%2Fapi%2Fmcp%22%7D">
+  <img src="https://img.shields.io/badge/Install_in_VS_Code-One_Click-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code" />
+</a>
+&nbsp;
+<a href="https://vibe-manufacturing.com/prototype">
+  <img src="https://img.shields.io/badge/Try_in_Browser-Prototype_Planner-16a34a?style=for-the-badge" alt="Try Prototype Planner in Browser" />
+</a>
+
+</div>
+
+---
+
+## Live Agent Workflow
+
+> Real tool responses captured directly from `https://vibe-manufacturing.com/api/mcp` — no API key, no broker markup, no email sent until the human clicks **Confirm**.
+
+<p align="center">
+  <img src="./assets/demo-workflow.gif" alt="Live Claude Code workflow: connect Vibe Manufacturing MCP, run plan_prototype, check_design DFM validation, match_manufacturers across US ISO-9001 CNC shops, and dispatch direct RFQs at 0% commission" width="100%" />
+</p>
+
+---
+
+## Why Direct MCP Instead of Brokers or Ad Directories?
+
+| Capability | Instant-Quote Brokers | Legacy Ad Directories | **Vibe Manufacturing MCP** |
+| --- | --- | --- | --- |
+| **Order Commission / Markup** | 30%–60% hidden margin | Pay-to-rank ad slots | **0% order commission** |
+| **Talk Directly to the Factory** | Blocked behind broker | Manual cold forms | **Direct email, quote URL & supplier MCP** |
+| **AI Coding Agent Native** | Web upload only | Captchas & scraping | **28 live MCP tools + REST + `llms.txt`** |
+| **Pre-RFQ DFM Guardrails** | After upload / checkout | None | **Instant `check_design` & `get_rfq_requirements`** |
+| **Human-in-the-Loop Safety** | Account + card required | Spam risk | **Zero emails sent until human clicks Confirm** |
+| **Open Data & Standards** | Closed | Closed | **ODbL 1.0 exports + open `manufacturer.json` v1** |
 
 ---
 
 ## Quick Start
+
+Endpoint: **`https://vibe-manufacturing.com/api/mcp`** (Streamable HTTP · no sign-up or API key required for all 14 planning, DFM, and search tools).
 
 ### Claude Code
 ```bash
@@ -26,8 +91,8 @@ claude mcp add --transport http vibe-manufacturing https://vibe-manufacturing.co
 codex mcp add vibe-manufacturing --url https://vibe-manufacturing.com/api/mcp
 ```
 
-### Cursor, Windsurf, VS Code & `.mcp.json` clients
-See [`examples/mcp-configs/claude-code-and-cursor.mcp.json`](examples/mcp-configs/claude-code-and-cursor.mcp.json):
+### Cursor, Windsurf, VS Code & `.mcp.json`
+Copy [`examples/mcp-configs/claude-code-and-cursor.mcp.json`](examples/mcp-configs/claude-code-and-cursor.mcp.json):
 ```json
 {
   "mcpServers": {
@@ -40,120 +105,92 @@ See [`examples/mcp-configs/claude-code-and-cursor.mcp.json`](examples/mcp-config
 ```
 
 ### Claude Desktop & ChatGPT
-Add a custom remote MCP connector with the URL:
+Add a custom remote MCP connector pointing to:
 ```text
 https://vibe-manufacturing.com/api/mcp
 ```
 
-### stdio-only clients
-Bridge over stdio with `mcp-remote`:
+### stdio-only clients (bridge via `mcp-remote`)
 ```bash
 npx mcp-remote https://vibe-manufacturing.com/api/mcp
 ```
 
-### Verify live connectivity (zero dependencies)
+### Verify live connectivity in 3 seconds (Node 18+, zero dependencies)
 ```bash
 node examples/smoke-test.mjs
 ```
 
 ---
 
-## All 28 Live MCP Tools
+## Architecture
 
-### 1. Prototype Planning, Directory & DFM (14 read-only tools, no auth)
+```mermaid
+flowchart LR
+    A["Human or Coding Agent<br/>(Claude Code · Cursor · Codex · ChatGPT)"] -->|"Streamable HTTP MCP<br/>No API key"| B["vibe-manufacturing.com/api/mcp<br/>28 Live Tools (v1.1.0)"]
 
-| Tool | What it does |
-| --- | --- |
-| `plan_prototype` | Splits a product description into custom make-parts (process, material, factory requirements, ranked matches) and off-the-shelf buy-modules. |
-| `match_manufacturers` | Ranks contract manufacturers for a structured part spec (process, materials, certifications, quantity, CAD formats, `manufacturing_country`, `ship_to_country`, tolerance). |
-| `find_suppliers` | Lists manufacturers in the directory by country, process and city. |
-| `find_registered_businesses` | Finds directly contactable legal-entity establishments from official registries (e.g. Mexico INEGI DENUE, US SAM.gov), including shops without websites. |
-| `get_design_rules` | Returns typical DFM guidelines, tolerances, file formats, pre-RFQ checklists and common mistakes per process. |
-| `check_design` | Runs numeric DFM checks (`pass` / `warn` / `fail`) against typical limits (wall thickness, hole diameter, bend radius, draft angle, etc.). |
-| `get_rfq_requirements` | Lists required and recommended fields for quoting a specific manufacturing process before sending an RFQ. |
-| `estimate_product_cost` | Estimates landed unit cost and target selling price for a margin assumption (USD). |
-| `get_playbook_step` | Reads one of the 13 hardware manufacturing playbook steps with checklists. |
-| `list_manufacturing_tools` | Lists AI CAD, EDA/PCB, CAM, PLM and rapid quoting tools with pros and cons. |
-| `search` | Searches guides, tools and manufacturers; returns IDs for `fetch`. |
-| `fetch` | Fetches full text of a guide or manufacturer profile returned by `search`. |
-| `search_site` | Free-text search across playbook, guides, tool reviews and comparisons. |
-| `eu_market_entry_check` | Read-only EU & Germany TikTok Shop readiness check (post-July 2026 tariffs, GPSR Responsible Person, LUCID, CE/WEEE/REACH/LFGB). |
+    subgraph ReadOnly["1. Read-Only Planning & Validation"]
+        B --> C["plan_prototype<br/>Make vs. Buy BOM"]
+        B --> D["check_design &<br/>get_rfq_requirements"]
+        B --> E["match_manufacturers<br/>144,000+ Factories · 54 Countries"]
+    end
 
-### 2. Multi-Part Projects, Files & Direct RFQs (8 tools, human confirmation required)
-
-Write calls require explicit `user_consent: true`, and **no factory is emailed until the human buyer clicks Confirm in their own mailbox**.
-
-| Tool | Access | What it does |
-| --- | --- | --- |
-| `create_project` | Write (email confirm) | Plans a multi-part prototype and dispatches one RFQ per make-part after email confirmation. |
-| `get_project` | Read (`project_id` + token) | Reads a project's plan, dispatched part requests, reached factories and quotes. |
-| `upload_rfq_file` | Write (consent) | Uploads CAD/drawing files (`STEP`, `IGES`, `STL`, `3MF`, `OBJ`, `DXF`, `DWG`, `PDF`, `ZIP`; up to 6 MB base64, or up to 100 MB raw bytes via `POST /api/v1/rfq/files?name=...`). |
-| `create_rfq` | Write (`dry_run` or confirm) | Checks RFQ completeness (`dry_run: true`) or creates a structured RFQ and returns direct factory links, `rfq_id` and token. |
-| `get_rfq` | Read (`rfq_id` + token) | Reads matched factories, uploaded files and received quotes. |
-| `get_rfq_thread` | Read (`rfq_id` + token) | Reads factory Q&A, quotes and attachments (`since` polling supported). |
-| `send_rfq_message` | Write (token) | Sends a follow-up question, answer or update to matched factories or back to the buyer. |
-| `submit_quote_request` | Write (consent) | Submits a lightweight quote request for human follow-up by email. |
-
-### 3. Manufacturer / Supplier Agent Inbox (6 tools, supplier bearer token or OAuth 2.1)
-
-Registered manufacturers can connect their own AI assistant via `Authorization: Bearer st_...` (see [`examples/mcp-configs/supplier-agent.mcp.json`](examples/mcp-configs/supplier-agent.mcp.json)) or OAuth 2.1 at `https://vibe-manufacturing.com/mcp/supplier`.
-
-| Tool | Access | What it does |
-| --- | --- | --- |
-| `list_my_requests` | Read | Lists open RFQs matched to your factory with readiness, quote status and unread buyer messages. |
-| `get_request` | Read | Reads full spec, match reasons, expiring file download links and thread for one RFQ. |
-| `submit_quote` | Write | Submits or updates a structured unit-price quote and lead time on a matched RFQ. |
-| `send_message` | Write | Replies to a buyer on a matched RFQ after manufacturer confirmation. |
-| `get_my_profile` | Read | Reads your factory's stored directory capabilities and allowed enum values. |
-| `update_my_profile` | Write | Updates processes, materials, certifications, machines, lead time or MOQ (`authorised: true`). |
-
----
-
-## Supported Processes (27)
-
-`laser-cutting`, `cnc-machining`, `sheet-metal`, `3d-printing`, `injection-molding`, `pcb-assembly`, `die-casting`, `welding`, `waterjet-cutting`, `metal-stamping`, `forging`, `heat-treatment`, `grinding-polishing`, `casting`, `wire-forming`, `steel-construction`, `surface-finishing`, `woodworking`, `technical-textiles`, `system-integration`, `cable-harness`, `custom-packaging`, `thermoforming-extrusion`, `apparel-manufacturing`, `accessories-leather-goods`, `homeware-kitchenware`, `consumer-gadgets-odm`.
-
----
-
-## Built for Open Hardware, Right-to-Repair & Code-First CAD
-
-If you build with **CadQuery, build123d, OpenSCAD, KiCad** or coding agents, drop [`examples/CLAUDE.md`](examples/CLAUDE.md) or [`skills/manufacturing/SKILL.md`](skills/manufacturing/SKILL.md) into your repository so your agent knows how to go from exported STEP/DXF/Gerber files to direct factory quotes without broker markups.
-
-**Clear IP boundary:** Vibe Manufacturing connects builders and AI agents to independent contract manufacturers strictly for your own original designs, licensed open-source hardware (CERN-OHL, MIT, Apache), public-domain / expired-patent mechanisms, and lawful right-to-repair or interoperability parts. We do not support counterfeit goods, knockoffs or IP infringement; every factory reviews files independently under its own terms.
-
----
-
-## Open Standard: `manufacturer.json` v1
-
-Any contract manufacturer can make its capabilities machine-readable for AI sourcing agents for free by publishing `/.well-known/manufacturer.json` on its own domain:
-
-- JSON Schema: [`schema/manufacturer-v1.json`](schema/manufacturer-v1.json) (canonical: https://vibe-manufacturing.com/schema/manufacturer-v1.json)
-- Complete Example: [`schema/manufacturer-example.json`](schema/manufacturer-example.json)
-- Free 5-second live audit: https://vibe-manufacturing.com/suppliers/agent-ready
-
----
-
-## Repository Structure
-
-```text
-.
-├── README.md
-├── server.json                                      # Official MCP Registry manifest (v1.1.0)
-├── skills/manufacturing/SKILL.md                    # Portable agent skill (Claude Code, Codex, Cursor, etc.)
-├── schema/
-│   ├── manufacturer-v1.json                         # Open Manufacturer Profile v1 JSON Schema
-│   └── manufacturer-example.json                    # Valid /.well-known/manufacturer.json example
-├── examples/
-│   ├── CLAUDE.md                                    # Drop-in instructions for CAD / open-hardware repos
-│   ├── smoke-test.mjs                               # Zero-dependency live MCP smoke check
-│   └── mcp-configs/
-│       ├── claude-code-and-cursor.mcp.json          # Buyer / builder MCP config
-│       └── supplier-agent.mcp.json                  # Registered factory MCP config
-└── LICENSE
+    C & D & E --> F{"Human Email<br/>Confirmation Gate"}
+    F -->|"user_consent: true<br/>+ mailbox Confirm click"| G["Direct Factory Dispatch<br/>0% Order Commission"]
+    G --> H["Factory Replies via Email,<br/>Inbox or Supplier MCP (A2A)"]
+    H -->|"get_rfq_thread /<br/>signed callback_url"| A
 ```
 
-## Example `curl` Call
+<details>
+<summary><b>Inspect real JSON responses from the live MCP server</b> (<code>plan_prototype</code>, <code>check_design</code>, <code>match_manufacturers</code>)</summary>
 
+**`check_design` — catches a laser-cutting DFM violation before quoting:**
+```json
+{
+  "process": "laser-cutting",
+  "verdict": "fail",
+  "failures": 1,
+  "warnings": 0,
+  "results": [
+    {
+      "check": "hole diameter",
+      "status": "fail",
+      "value": 1,
+      "limit": ">= 2 mm (1x thickness)",
+      "message": "Small holes burn out or distort"
+    },
+    {
+      "check": "slot width",
+      "status": "pass",
+      "value": 3,
+      "limit": ">= 2 mm (1x thickness)",
+      "message": "OK"
+    }
+  ]
+}
+```
+
+**`match_manufacturers` — strict filtering + transparent trust evidence:**
+```json
+{
+  "process": "cnc-machining",
+  "manufacturing_country": "US",
+  "exact_match_only": true,
+  "total_candidates": 76,
+  "partial_matches_excluded": 4688,
+  "matches": [
+    {
+      "score": 14.2,
+      "profile_url": "https://vibe-manufacturing.com/c/aerospacemetalsllc.com",
+      "trust": {
+        "score": 85,
+        "level": "high"
+      }
+    }
+  ]
+}
+```
+
+**Run your own `curl` call:**
 ```bash
 curl -s https://vibe-manufacturing.com/api/mcp \
   -H 'content-type: application/json' \
@@ -172,8 +209,147 @@ curl -s https://vibe-manufacturing.com/api/mcp \
   }'
 ```
 
-## Data Provenance & License
+</details>
 
-The directory is compiled from OpenStreetMap contributors (ODbL), Overture Maps Foundation places data, Wikidata, official business registries (including SAM.gov and INEGI DENUE), and manufacturers' public websites. Capabilities detected automatically can be incomplete - always confirm tolerances, certifications and lead times directly with the factory. See [Methodology](https://vibe-manufacturing.com/methodology) or [register, claim or remove a listing](https://vibe-manufacturing.com/suppliers/register).
+---
 
-This repository (documentation, schemas, skill, examples and registry metadata) is **MIT licensed**. Open directory exports are licensed as documented at https://vibe-manufacturing.com/data.
+## All 28 Live MCP Tools
+
+<details open>
+<summary><b>1. Prototype Planning, Directory & DFM — 14 Read-Only Tools (No Auth)</b></summary>
+
+| Tool | What it does |
+| --- | --- |
+| `plan_prototype` | Splits a whole product description into custom make-parts (process, material, factory requirements, ranked matches) and off-the-shelf buy-modules. |
+| `match_manufacturers` | Ranks verified contract manufacturers for a structured part spec (process, materials, certifications, quantity, CAD formats, `manufacturing_country`, `ship_to_country`, tolerance). |
+| `find_suppliers` | Lists manufacturers in the directory by country, process and city. |
+| `find_registered_businesses` | Finds directly contactable legal-entity establishments from official business registries (e.g. US SAM.gov, Mexico INEGI DENUE), including shops without websites. |
+| `get_design_rules` | Returns typical DFM guidelines, tolerances, file formats, pre-RFQ checklists and common mistakes per process. |
+| `check_design` | Runs numeric DFM checks (`pass` / `warn` / `fail`) against typical manufacturing limits (wall thickness, hole diameter, bend radius, draft angle, etc.). |
+| `get_rfq_requirements` | Lists required and recommended fields for quoting a specific process before creating an RFQ. |
+| `estimate_product_cost` | Estimates landed unit cost and target selling price for a margin assumption (USD). |
+| `get_playbook_step` | Reads one of the 13 hardware manufacturing playbook steps with checklists. |
+| `list_manufacturing_tools` | Lists 46+ AI CAD, EDA/PCB, CAM, PLM and rapid quoting tools with pros and cons. |
+| `search` | Searches guides, tools and manufacturers; returns IDs for `fetch`. |
+| `fetch` | Fetches full text of a guide or manufacturer profile returned by `search`. |
+| `search_site` | Free-text search across playbook, guides, tool reviews and comparisons. |
+| `eu_market_entry_check` | Read-only EU & Germany TikTok Shop readiness check (post-July 2026 tariffs, GPSR Responsible Person, LUCID, CE/WEEE/REACH/LFGB). |
+
+</details>
+
+<details>
+<summary><b>2. Multi-Part Projects, CAD Uploads & Direct RFQs — 8 Tools (Human Email Confirmation)</b></summary>
+
+> Write tools require `user_consent: true`, and **no factory is emailed until the human buyer clicks Confirm in their own mailbox**.
+
+| Tool | Access | What it does |
+| --- | --- | --- |
+| `create_project` | Write (email confirm) | Plans a multi-part prototype and dispatches one RFQ per make-part after email confirmation. |
+| `get_project` | Read (`project_id` + token) | Reads a project's plan, dispatched part requests, reached factories and quotes. |
+| `upload_rfq_file` | Write (consent) | Uploads CAD/drawing files (`STEP`, `IGES`, `STL`, `3MF`, `OBJ`, `DXF`, `DWG`, `PDF`, `ZIP`; up to 6 MB base64, or up to 100 MB raw bytes via `POST /api/v1/rfq/files?name=...`). |
+| `create_rfq` | Write (`dry_run` or confirm) | Checks RFQ completeness (`dry_run: true`) or creates a structured RFQ and returns direct factory links, `rfq_id` and token. |
+| `get_rfq` | Read (`rfq_id` + token) | Reads matched factories, uploaded files and received quotes. |
+| `get_rfq_thread` | Read (`rfq_id` + token) | Reads factory Q&A, quotes and attachments (`since` polling supported). |
+| `send_rfq_message` | Write (token) | Sends a follow-up question, answer or update to matched factories or back to the buyer. |
+| `submit_quote_request` | Write (consent) | Submits a lightweight quote request for human follow-up by email. |
+
+</details>
+
+<details>
+<summary><b>3. Manufacturer / Supplier Agent Inbox — 6 Tools (Bearer Token or OAuth 2.1)</b></summary>
+
+> Registered manufacturers connect their own assistant via `Authorization: Bearer st_...` ([`examples/mcp-configs/supplier-agent.mcp.json`](examples/mcp-configs/supplier-agent.mcp.json)) or OAuth 2.1 at `https://vibe-manufacturing.com/mcp/supplier`.
+
+| Tool | Access | What it does |
+| --- | --- | --- |
+| `list_my_requests` | Read | Lists open RFQs matched to your factory with readiness, quote status and unread buyer messages. |
+| `get_request` | Read | Reads full spec, match reasons, expiring file download links and thread for one RFQ. |
+| `submit_quote` | Write | Submits or updates a structured unit-price quote and lead time on a matched RFQ. |
+| `send_message` | Write | Replies to a buyer on a matched RFQ after manufacturer confirmation. |
+| `get_my_profile` | Read | Reads your factory's stored directory capabilities and allowed enum values. |
+| `update_my_profile` | Write | Updates processes, materials, certifications, machines, lead time or MOQ (`authorised: true`). |
+
+</details>
+
+<details>
+<summary><b>Supported Manufacturing Processes (27)</b></summary>
+
+`laser-cutting` · `cnc-machining` · `sheet-metal` · `3d-printing` · `injection-molding` · `pcb-assembly` · `die-casting` · `welding` · `waterjet-cutting` · `metal-stamping` · `forging` · `heat-treatment` · `grinding-polishing` · `casting` · `wire-forming` · `steel-construction` · `surface-finishing` · `woodworking` · `technical-textiles` · `system-integration` · `cable-harness` · `custom-packaging` · `thermoforming-extrusion` · `apparel-manufacturing` · `accessories-leather-goods` · `homeware-kitchenware` · `consumer-gadgets-odm`
+
+</details>
+
+---
+
+## Open Hardware, Right-to-Repair & Code-First CAD
+
+Software, firmware and schematics are moving into open repositories at breakneck speed. Drop [`examples/CLAUDE.md`](examples/CLAUDE.md) or [`skills/manufacturing/SKILL.md`](skills/manufacturing/SKILL.md) into your **CadQuery, build123d, OpenSCAD or KiCad** repo so your coding agent can go straight from exported `STEP` / `DXF` / `Gerber` files to direct factory quotes at 0% commission.
+
+Read the full 2027 workflow guide: **[Open hardware manufacturing with AI agents (2027)](https://vibe-manufacturing.com/guides/open-hardware-manufacturing-with-ai-agents)**
+
+> **Clear IP Boundary:** Vibe Manufacturing connects builders and AI agents to independent contract manufacturers strictly for your own original designs, licensed open-source hardware (CERN-OHL, MIT, Apache), public-domain / expired-patent mechanisms, and lawful right-to-repair or interoperability parts. We do not support counterfeit goods, knockoffs or IP infringement; every matched factory reviews uploaded files independently under its own terms.
+
+---
+
+## Open Standard: `manufacturer.json` v1
+
+Any contract manufacturer can make its machines, tolerances, certifications and RFQ email machine-readable for AI sourcing agents for free by publishing `https://your-domain/.well-known/manufacturer.json`:
+
+```json
+{
+  "$schema": "https://vibe-manufacturing.com/schema/manufacturer-v1.json",
+  "version": 1,
+  "name": "Example Precision Machining LLC",
+  "type": "contract",
+  "location": { "country": "US", "city": "Houston" },
+  "processes": ["cnc-machining", "sheet-metal", "welding"],
+  "materials": ["aluminium", "stainless-steel", "steel"],
+  "certifications": ["iso-9001", "as9100"],
+  "file_formats": ["step", "dxf", "dwg"],
+  "capabilities": { "tolerance_min_mm": 0.01 },
+  "order": { "prototype": true, "small_batch": true, "min_quantity": 1, "lead_time_days": 10 },
+  "contact": { "email": "quotes@example.com", "quote_url": "https://example.com/quote" }
+}
+```
+
+- **JSON Schema:** [`schema/manufacturer-v1.json`](schema/manufacturer-v1.json)
+- **Full Example:** [`schema/manufacturer-example.json`](schema/manufacturer-example.json)
+- **Free 5-Second Factory AI-Readiness Check:** https://vibe-manufacturing.com/suppliers/agent-ready
+
+---
+
+## Repository Contents
+
+```text
+.
+├── assets/
+│   ├── hero-dark.jpg                                # Dark-mode README hero banner
+│   ├── hero-light.jpg                               # Light-mode README hero banner
+│   ├── demo-workflow.gif                            # Live Claude Code -> MCP workflow demo
+│   └── social-preview.png                           # 1280x640 GitHub OpenGraph preview card
+├── examples/
+│   ├── CLAUDE.md                                    # Drop-in instructions for CAD / open-hardware repos
+│   ├── smoke-test.mjs                               # Zero-dependency live MCP smoke test
+│   └── mcp-configs/
+│       ├── claude-code-and-cursor.mcp.json          # Buyer / coding-agent MCP config
+│       └── supplier-agent.mcp.json                  # Registered manufacturer MCP config
+├── schema/
+│   ├── manufacturer-v1.json                         # Open Manufacturer Profile v1 JSON Schema
+│   └── manufacturer-example.json                    # Valid /.well-known/manufacturer.json example
+├── skills/manufacturing/SKILL.md                    # Portable agent skill (Claude Code, Codex, Cursor)
+├── .github/workflows/mcp-smoke-test.yml             # Daily + push live MCP status check
+├── server.json                                      # Official MCP Registry manifest (v1.1.0)
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── LICENSE
+```
+
+---
+
+## Ecosystem, Open Data & Community
+
+- **Official MCP Registry:** `com.vibe-manufacturing/manufacturer-finder` ([registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io))
+- **Agent Docs & REST API:** [vibe-manufacturing.com/agents](https://vibe-manufacturing.com/agents) · [OpenAPI 3.1](https://vibe-manufacturing.com/openapi.json) · [llms.txt](https://vibe-manufacturing.com/llms.txt) · [Server Card](https://vibe-manufacturing.com/.well-known/mcp.json)
+- **Open Data Exports (ODbL 1.0):** [vibe-manufacturing.com/data](https://vibe-manufacturing.com/data) (one JSON file per country)
+- **Community:** [Discord (EN / 中文)](https://discord.gg/WMYfCjunVb) · [X (@viManufacturing)](https://x.com/viManufacturing) · [LinkedIn](https://www.linkedin.com/company/145611169/)
+
+<sub>Directory data is compiled from OpenStreetMap contributors (ODbL), Overture Maps Foundation, Wikidata, official business registries (SAM.gov, INEGI DENUE) and company websites — see <a href="https://vibe-manufacturing.com/methodology">Methodology</a> or <a href="https://vibe-manufacturing.com/suppliers/register">register, claim or remove a listing</a>. This repository is MIT licensed.</sub>

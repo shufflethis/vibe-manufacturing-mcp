@@ -1,0 +1,44 @@
+name: MCP Live Status
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    name: Validate schemas & live MCP endpoint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate JSON manifests & schemas
+        run: |
+          node -e "
+            const fs = require('fs');
+            for (const f of [
+              'server.json',
+              'examples/mcp-configs/claude-code-and-cursor.mcp.json',
+              'examples/mcp-configs/supplier-agent.mcp.json',
+              'schema/manufacturer-v1.json',
+              'schema/manufacturer-example.json'
+            ]) {
+              const doc = JSON.parse(fs.readFileSync(f, 'utf8'));
+              if (f === 'server.json' && doc.description.length > 100) {
+                throw new Error('server.json description exceeds 100-char registry limit');
+              }
+              console.log('OK:', f);
+            }
+          "
+
+      - name: Run live read-only MCP smoke test
+        run: node examples/smoke-test.mjs
