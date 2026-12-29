@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vibe-manufacturing": {
+      "type": "http",
+      "url": "https://vibe-manufacturing.com/api/mcp"
+    }
+  }
+}

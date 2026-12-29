@@ -1,0 +1,62 @@
+{
+  "$schema": "https://vibe-manufacturing.com/schema/manufacturer-v1.json",
+  "version": 1,
+  "name": "Example Precision Machining LLC",
+  "description": "Contract CNC machining and welding for prototypes and small batches, aluminium and stainless steel.",
+  "type": "contract",
+  "location": {
+    "country": "US",
+    "city": "Houston",
+    "address": "123 Industrial Blvd"
+  },
+  "processes": [
+    "cnc-machining",
+    "welding",
+    "sheet-metal"
+  ],
+  "materials": [
+    "aluminium",
+    "stainless-steel",
+    "steel"
+  ],
+  "certifications": [
+    "iso-9001",
+    "as9100"
+  ],
+  "file_formats": [
+    "step",
+    "dxf",
+    "dwg"
+  ],
+  "industries": [
+    "aerospace",
+    "energy"
+  ],
+  "machines": [
+    "3-axis and 5-axis vertical mills",
+    "CNC lathes with live tooling"
+  ],
+  "capabilities": {
+    "tolerance_min_mm": 0.01
+  },
+  "order": {
+    "prototype": true,
+    "small_batch": true,
+    "series": false,
+    "express": true,
+    "instant_quote": false,
+    "min_quantity": 1,
+    "lead_time_days": 10
+  },
+  "ships_to": [
+    "US",
+    "CA",
+    "MX"
+  ],
+  "contact": {
+    "email": "quotes@example.com",
+    "phone": "+1 713 555 0100",
+    "quote_url": "https://example.com/quote"
+  },
+  "updated": "2026-10-05"
+}

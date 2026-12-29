@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vibe-manufacturing": {
+      "type": "http",
+      "url": "https://vibe-manufacturing.com/mcp",
+      "headers": {
+        "Authorization": "Bearer st_YOUR_SUPPLIER_TOKEN"
+      }
+    }
+  }
+}

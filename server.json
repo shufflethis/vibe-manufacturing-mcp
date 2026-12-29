@@ -2,9 +2,14 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.vibe-manufacturing/manufacturer-finder",
   "title": "Vibe Manufacturing",
-  "description": "Find manufacturers worldwide, match a part spec to suppliers, estimate cost, request quotes.",
-  "version": "1.0.0",
+  "description": "Split hardware specs into make/buy BOMs, check DFM, match 144k+ factories & send RFQs (0% fee).",
+  "version": "1.1.0",
   "websiteUrl": "https://vibe-manufacturing.com/agents",
+  "repository": {
+    "url": "https://github.com/shufflethis/vibe-manufacturing-mcp",
+    "source": "github",
+    "id": "1403209458"
+  },
   "remotes": [
     {
       "type": "streamable-http",
