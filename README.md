@@ -58,6 +58,8 @@
 
 > Real tool responses captured directly from `https://vibe-manufacturing.com/api/mcp` — no API key, no broker markup, no email sent until the human clicks **Confirm**.
 
+https://github.com/user-attachments/assets/218e0a75-5be9-4e24-9ccf-0309183e92f9
+
 <p align="center">
   <img src="./assets/demo-workflow.gif" alt="Live Claude Code workflow: connect Vibe Manufacturing MCP, run plan_prototype, check_design DFM validation, match_manufacturers across US ISO-9001 CNC shops, and dispatch direct RFQs at 0% commission" width="100%" />
 </p>
