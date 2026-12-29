@@ -3,7 +3,7 @@
   "name": "com.vibe-manufacturing/manufacturer-finder",
   "title": "Vibe Manufacturing",
   "description": "Split hardware specs into make/buy BOMs, check DFM, match 144k+ factories & send RFQs (0% fee).",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://vibe-manufacturing.com/agents",
   "repository": {
     "url": "https://github.com/shufflethis/vibe-manufacturing-mcp",

@@ -37,7 +37,7 @@ async function main() {
     {
       protocolVersion: '2025-06-18',
       capabilities: {},
-      clientInfo: { name: 'vibe-manufacturing-smoke-test', version: '1.0.0' },
+      clientInfo: { name: 'vibe-manufacturing-smoke-test', version: '1.2.0' },
     },
     1,
   );
@@ -48,8 +48,8 @@ async function main() {
   const list = await rpc('tools/list', {}, 2);
   const tools = list.tools || [];
   console.log(`2. tools/list OK -> ${tools.length} live tools available`);
-  if (tools.length < 20) {
-    throw new Error(`Expected >= 20 live tools, got ${tools.length}`);
+  if (tools.length < 28) {
+    throw new Error(`Expected >= 28 live tools, got ${tools.length}`);
   }
 
   const dfm = await rpc(
@@ -83,6 +83,45 @@ async function main() {
   );
   const matchText = match.content?.[0]?.text || '';
   console.log(`4. match_manufacturers OK -> returned ${matchText.length} chars (US CNC sample)`);
+
+  if (init.capabilities?.resources) {
+    const resList = await rpc('resources/list', {}, 5);
+    const resources = resList.resources || [];
+    if (resources.length < 6) {
+      throw new Error(`Expected >= 6 live resources, got ${resources.length}`);
+    }
+    console.log(`5. resources/list OK -> ${resources.length} native resources`);
+
+    const promptList = await rpc('prompts/list', {}, 6);
+    const prompts = promptList.prompts || [];
+    if (prompts.length < 4) {
+      throw new Error(`Expected >= 4 live prompts, got ${prompts.length}`);
+    }
+    console.log(`6. prompts/list OK -> ${prompts.length} native prompts`);
+
+    const pricing = await rpc('tools/call', { name: 'get_pricing', arguments: { audience: 'all' } }, 7);
+    const pricingData = JSON.parse(pricing.content?.[0]?.text || '{}');
+    if (pricingData.order_commission_percent !== 0) {
+      throw new Error('Unexpected get_pricing payload');
+    }
+    console.log(`7. get_pricing OK -> 0% commission, ${pricingData.manufacturers?.free_standard_queue?.queue_days}d free queue`);
+
+    const cmp = await rpc(
+      'tools/call',
+      {
+        name: 'compare_manufacturing_processes',
+        arguments: { family: 'plastic-housing', quantity: 500, stability: 'frozen' },
+      },
+      8,
+    );
+    const cmpData = JSON.parse(cmp.content?.[0]?.text || '{}');
+    if (!cmpData.recommended?.id) {
+      throw new Error('Unexpected compare_manufacturing_processes payload');
+    }
+    console.log(`8. compare_manufacturing_processes OK -> recommended ${cmpData.recommended.id}`);
+  } else {
+    console.log('5. (v1.2.0 resources/prompts pending server deploy)');
+  }
 
   console.log('\nAll read-only smoke checks passed.');
 }
